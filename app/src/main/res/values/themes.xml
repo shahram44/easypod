@@ -1,25 +1,33 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    
+
     <!-- ============================================ -->
-    <!-- تم اصلی اپ                                   -->
+    <!-- تم اصلی اپ (تنها تم برنامه)                  -->
     <!-- ============================================ -->
     <style name="Theme.EasyPod" parent="Theme.AppCompat.Light.NoActionBar">
         <item name="windowActionBar">false</item>
         <item name="windowNoTitle">true</item>
+
+        <!-- ✅ رفع مشکل ۱ (تصویر اسپلش دوبار نمایش داده می‌شد):
+             تنها یک لایه اسپلش وجود دارد و آن هم splashOverlay داخل
+             activity_main است. SplashActivity جداگانه حذف شد، پس دیگر
+             یک فعالیت کامل اسپلش + یک لایه اسپلش روی هم نداریم.
+             windowBackground سبز است تا در فاصلهٔ بین اسپلش سیستمی
+             (Android 12+) و اولین فریم اپ، صفحهٔ سفید دیده نشود. -->
+        <item name="android:windowBackground">@color/brand_primary</item>
+
+        <!-- ✅ رفع مشکل ۲ (نوار بالا مشکی و نوار پایین سفید بود):
+             هم‌رنگ‌کردن نوار وضعیت (بالا) و نوار ناوبری (پایین، همان
+             دکمه‌های برگشت/خانه/تسک‌ها) با سبز تم برنامه -->
+        <item name="android:windowDrawsSystemBarBackgrounds">true</item>
+        <item name="android:statusBarColor">@color/brand_primary</item>
+        <item name="android:navigationBarColor">@color/brand_primary</item>
+
+        <!-- ✅ چون پس‌زمینهٔ این نوارها سبز (تیره) است، آیکون‌ها و متن
+             باید سفید باشند؛ اگر این دو مقدار true بمانند، آیکون‌ها
+             تیره می‌شوند و روی سبز دیده نمی‌شوند. -->
+        <item name="android:windowLightStatusBar">false</item>
+        <item name="android:windowLightNavigationBar">false</item>
     </style>
-    
-    <!-- ============================================ -->
-    <!-- ✅ تم SplashActivity — تمام‌صفحه بدون عنوان    -->
-    <!-- ============================================ -->
-    <style name="Theme.EasyPod.SplashActivity" parent="Theme.AppCompat.Light.NoActionBar">
-        <item name="windowActionBar">false</item>
-        <item name="windowNoTitle">true</item>
-        <item name="android:windowBackground">@color/splash_background</item>
-        <!-- ✅ v4: اسپلش تمام‌صفحه — نوار وضعیت (ساعت/آنتن) مخفی -->
-        <item name="android:windowFullscreen">true</item>
-        <item name="android:statusBarColor">#1a7a7a</item>
-        <item name="android:navigationBarColor">#1a7a7a</item>
-    </style>
-    
+
 </resources>
