@@ -47,12 +47,17 @@
         android:theme="@style/Theme.EasyPod">
 
         <!-- ============================================ -->
-        <!-- ✅ SplashActivity — اولین صفحه (تصویر تمام‌صفحه) -->
+        <!-- ✅ MainActivity — صفحه اصلی (WebView) + تنها  -->
+        <!--    صفحهٔ اسپلش (splashOverlay در layout خودش) -->
+        <!--    SplashActivity قبلی حذف شد؛ همین باعث می‌شد -->
+        <!--    تصویر اسپلش دو بار (یک‌بار در SplashActivity -->
+        <!--    و یک‌بار در overlay) نمایش داده شود.          -->
         <!-- ============================================ -->
         <activity
-            android:name=".SplashActivity"
+            android:name=".MainActivity"
             android:exported="true"
-            android:theme="@style/Theme.EasyPod.SplashActivity"
+            android:launchMode="singleTop"
+            android:theme="@style/Theme.EasyPod"
             android:configChanges="orientation|screenSize|keyboardHidden">
 
             <!-- Intent-filter اصلی (اجرای عادی اپ) -->
@@ -61,24 +66,16 @@
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
 
-            <!-- ✅ Intent-filter برای Deep Link (باز شدن اپ از طریق لینک easypod://) -->
+            <!-- ✅ Intent-filter برای Deep Link (باز شدن اپ از طریق لینک easypod://)
+                 قبلاً روی SplashActivity بود؛ چون از این پس MainActivity
+                 مستقیماً لانچ می‌شود، اینجا منتقل شد. خودِ MainActivity
+                 لینک را با extractDeepLinkUrl می‌خواند. -->
             <intent-filter>
                 <action android:name="android.intent.action.VIEW" />
                 <category android:name="android.intent.category.DEFAULT" />
                 <category android:name="android.intent.category.BROWSABLE" />
                 <data android:scheme="easypod" />
             </intent-filter>
-
-        </activity>
-
-        <!-- ============================================ -->
-        <!-- ✅ MainActivity — صفحه اصلی (WebView)        -->
-        <!-- ============================================ -->
-        <activity
-            android:name=".MainActivity"
-            android:exported="false"
-            android:launchMode="singleTop"
-            android:configChanges="orientation|screenSize|keyboardHidden">
 
             <!-- ✅ EP-NTAP v5: هدف لمس اعلان FCM (رفع «کلیک اعلان هیچ واکنشی ندارد»)
                  سرور در بخش android.notification مقدار click_action=OPEN_MAIN_ACTIVITY می‌فرستد.
