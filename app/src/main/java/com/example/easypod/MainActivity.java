@@ -143,7 +143,9 @@ public class MainActivity extends AppCompatActivity {
         setupSwipeRefresh();
         setupRetryButton();
 
-        // ✅ پردازش Intent که از SplashActivity آمده
+        // ✅ پردازش Intent لانچر (Deep Link / اعلان)
+        //    این اپ از این پس مستقیماً با MainActivity باز می‌شود
+        //    (SplashActivity حذف شد تا تصویر اسپلش دو بار نمایش داده نشود)
         handleNotificationIntent(getIntent());
         String initialDeepLink = extractDeepLinkUrl(getIntent());
 
